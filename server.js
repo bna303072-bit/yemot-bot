@@ -1,27 +1,59 @@
+import express from "express"; const app = express(); app.use(express.urlencoded({ extended: true })); app.use(express.json()); const TOKEN = process.env.YEMOT_TOKEN || ""; app.get("/health", (_req, res) => { res.status(200).send("OK"); }); function handleYemot(req, res) { const data = { ...req.query, ...req.body }; const token = data.token || ""; if (TOKEN && token !== TOKEN) { return res.status(401).type("text/plain").send("id_list_message=t-גישה נדחתה"); } const recording = data.recording || data.record || data.file || data.path || data.ApiRecording || ""; if (!recording) { return res.type("text/plain").send("read=t-אמרי את שם השיר ולאחר מכן לחצי סולמית=recording,yes,1,30,7,no"); } return res.type("text/plain").send("id_list_message=t-ההקלטה התקבלה, תודה"); } app.all("/", handleYemot); app.all("/yemot/song", handleYemot); const port = process.env.PORT || 3000; app.listen(port, () => console.log( (ייבוא אקספרס מ-"express"; const app = express(); app.use(express.urlencoded({ extended: true })); app.use(express.json()); const TOKEN = process.env.YEMOT_TOKEN || ""; app.get("/health", (_req, res) => { res.status(200).send("OK"); }); function handleYemot(req, res) { const data = { ...req.query, ...req.body }; const token = data.token || ""; if (TOKEN && token !== TOKEN) { return res.status(401).type("text/plain").send("id_list_message=t-גישה נדחתה"); } const recording = data.recording || data.record || data.file || data.path || data.ApiRecording || ""; if (!recording) { return res.type("text/plain").send("read=t-אמרי את שם השיר הגיע לחצי סולמית=recording,yes,1,30,7,no"); } return res.type("text/plain").send("id_list_message=t-ההקלטה התקבלה, תודה"); } app.all("/", handleYemot); app.all("/yemot/song", handleYemot); const port = process.env.PORT || 3000; app.listen(port, () => console.log()
 
-import express from "express";
 
-const app = express();
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 
-const TOKEN = process.env.YEMOT_TOKEN || "";
 
-app.get("/health", (_req, res) => {
-res.status(200).send("OK");
-});
 
-app.post("/yemot/song", (req, res) => {
-const token = req.query.token || req.body.token || "";
-if (TOKEN && token !== TOKEN) {
-return res.status(401).type("text/plain").send("id_list_message=t-גישה נדחתה");
-}
 
-return res.type("text/plain").send("id_list_message=t-השרת מחובר ופועל");
-});
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log("Server running on", port));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
